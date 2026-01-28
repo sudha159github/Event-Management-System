@@ -1,0 +1,13 @@
+<h2>Available Events</h2>
+
+{% for event in events %}
+  <div>
+    <h3>{{ event.name }}</h3>
+    <p>{{ event.location }} | {{ event.date_time }}</p>
+    <p>Price: Rs. {{ event.ticket_price }}</p>
+    <a href="{% url 'event_detail' event.id %}">View Details</a>
+  </div>
+  <hr>
+{% empty %}
+  <p>No events available.</p>
+{% endfor %}
