@@ -1,0 +1,14 @@
+<h2>My Bookings</h2>
+
+{% if bookings %}
+  {% for booking in bookings %}
+    <p>
+      <strong>{{ booking.event.title }}</strong><br>
+      Quantity: {{ booking.quantity }}<br>
+      Total Price: Rs. {{ booking.total_price }}
+    </p>
+    <hr>
+  {% endfor %}
+{% else %}
+  <p>You have not booked any events yet.</p>
+{% endif %}

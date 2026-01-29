@@ -1,13 +1,17 @@
+<a href="{% url 'my_bookings' %}">My Bookings</a> |
+<form method="post" action="{% url 'logout' %}" style="display:inline;">
+  {% csrf_token %}
+  <button type="submit">Logout</button>
+</form>
+
+
+
 <h2>Available Events</h2>
 
 {% for event in events %}
-  <div>
-    <h3>{{ event.name }}</h3>
-    <p>{{ event.location }} | {{ event.date_time }}</p>
-    <p>Price: Rs. {{ event.ticket_price }}</p>
+    <h3>{{ event.title }}</h3>
+    <p>{{ event.location }} |</p>
+    <p>Price: Rs. {{ event.price }}</p>
     <a href="{% url 'event_detail' event.id %}">View Details</a>
-  </div>
-  <hr>
-{% empty %}
-  <p>No events available.</p>
+    <hr>
 {% endfor %}

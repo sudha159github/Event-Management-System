@@ -1,20 +1,19 @@
 from django.db import models
 from django.contrib.auth.models import User
 
-
-
 class Event(models.Model):
-    name = models.CharField(max_length=200)
+    title = models.CharField(max_length=200)
     description = models.TextField()
-    date_time = models.DateTimeField()
+    date = models.DateField()
     location = models.CharField(max_length=200)
-    ticket_price = models.DecimalField(max_digits=8, decimal_places=2)
-    available_seats = models.PositiveIntegerField()
-    banner = models.ImageField(upload_to='event_banners/', null=True, blank=True)
+    banner = models.ImageField(upload_to='event_banners/')
+    available_seats = models.IntegerField()
+    price = models.DecimalField(max_digits=8, decimal_places=2)
 
     def __str__(self):
-        return self.name
-    
+        return self.title
+
+
 
 class Booking(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
